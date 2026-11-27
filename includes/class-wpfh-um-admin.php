@@ -176,7 +176,7 @@ class WPFH_UM_Admin {
 
 		$nudge = WPFH_Unused_Media::get_instance()->get_review_nudge();
 		if ( $nudge ) {
-			$nudge->record_action();
+			$nudge->record_success();
 		}
 
 		wp_send_json_success( $result );
@@ -205,7 +205,7 @@ class WPFH_UM_Admin {
 
 		$nudge = WPFH_Unused_Media::get_instance()->get_review_nudge();
 		if ( $nudge ) {
-			$nudge->record_action();
+			$nudge->record_success();
 		}
 
 		wp_send_json_success( $outcome );

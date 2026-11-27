@@ -551,7 +551,7 @@ class WPFH_UM_Pro {
 
 		$nudge = WPFH_Unused_Media::get_instance()->get_review_nudge();
 		if ( $nudge && ! empty( $deleted_ids ) ) {
-			$nudge->record_action();
+			$nudge->record_success();
 		}
 
 		wp_send_json_success(
