@@ -1,6 +1,6 @@
-=== ForgeHub Unused Media Finder ===
+=== ForgeHub Unused Media & Orphan Image Finder ===
 Contributors: wpforgehub
-Tags: unused media, orphan images, media cleaner, disk space, cleanup
+Tags: unused media, media cleaner, orphan images, disk space, cleanup
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
@@ -8,52 +8,52 @@ Stable tag: 1.0.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Find unused and orphan media library images by scanning post content and featured images, then safely trash or delete them to reclaim disk space.
+Find unused media library attachments by scanning post content and featured images, then safely trash or delete orphan files one by one.
 
 == Description ==
 
-**ForgeHub Unused Media Finder** scans your WordPress Media Library locally to identify orphan and unreferenced image attachments—comparing every image against `post_content`, `_thumbnail_id` featured images, your site icon, and active theme logo so you can reclaim storage safely without external APIs.
+**ForgeHub Unused Media & Orphan Image Finder** helps site owners reclaim wasted hosting storage by finding media library attachments that are no longer referenced anywhere in posts, pages, or featured images. Review every orphan file with its thumbnail preview, disk footprint, and upload date, then safely trash, delete, or protect it with one click.
 
 ### Key Features (Free Version)
-* **Local Media Library Scanner**: Compares image attachments against `post_content` (`wp-image-{ID}` and filenames) and `_thumbnail_id` featured image meta.
-* **Site Branding Safeguards**: Automatically protects your active `site_icon` and theme `custom_logo`.
-* **Safety Grace Period & Batch Control**: Exclude images uploaded within the last N days and choose scan batch size (50–1,000).
-* **Reclaimable Space Dashboard**: Shows scanned images, active images, unused count, and exact reclaimable disk size.
-* **Safe One-by-One Deletion**: Review thumbnails, dimensions, and file sizes before deleting individual unused images.
-* **100% Local & Zero Frontend Bloat**: Runs exclusively in `wp-admin` with zero storefront CSS or JS.
+* **Post Content & Featured Image Scanner**: Cross-checks every media attachment against `post_content` (including `wp-image-*` classes, Gutenberg blocks, gallery shortcodes, and direct upload URLs) and `_thumbnail_id` featured images.
+* **Automatic Site Logo & Icon Guard**: Automatically protects your active Site Icon and Custom Logo from ever appearing as unused.
+* **Safe One-by-One Trash or Delete**: Remove orphan files individually with clear confirmation and respect for `MEDIA_TRASH`.
+* **Protected Whitelist & Recent Upload Guard**: Whitelist important attachment IDs in one click and skip recently uploaded files (configurable in days).
+* **Disk Space Reporting**: Calculates actual disk usage including all generated thumbnail sizes so you know exactly how much storage you can reclaim.
+* **Zero Frontend Bloat**: Runs strictly inside wp-admin with zero frontend CSS or JavaScript.
 
 ### Pro Features (Separate Commercial Plugin)
-Need deep WooCommerce/page-builder scanning and safe ZIP-backed bulk cleanup? The separate commercial Pro edition is available at [WPForgeHub](https://wpforgehub.com/product/unused-media/) and is not bundled in this free plugin:
-* **WooCommerce Product Gallery Deep Scan**: Protects all images referenced in `_product_image_gallery`.
-* **Elementor & Gutenberg JSON Deep Scan**: Parses `_elementor_data` and Gutenberg block JSON (`id`, `mediaId`, `ids`) to prevent false positives.
-* **Custom Meta Key Scanning**: Add comma-separated custom field / ACF meta keys to protect custom theme and plugin images.
-* **One-Click ZIP Backup & Bulk Delete**: Download a single ZIP archive of selected unused images, or automatically back up to ZIP before bulk permanent deletion.
+Need deep scanning for WooCommerce, page builders, and safe bulk cleanup with ZIP backups? The separate commercial Pro edition is available at [WPForgeHub](https://wpforgehub.com/product/unused-media/) and is not bundled in this free plugin:
+* **WooCommerce Product Galleries & Category Thumbnails**: Deep-scans `_product_image_gallery` and category `thumbnail_id` term meta so store images are never falsely flagged.
+* **Elementor JSON & Gutenberg FSE Deep Scan**: Inspects `_elementor_data` JSON trees, reusable blocks, FSE templates, template parts, and block widgets.
+* **Custom Fields & Meta Scan**: Scans ACF, Meta Box, Pods, and custom post meta references to uploads.
+* **One-Click ZIP Backup Before Bulk Delete**: Automatically archives selected orphan files (original + thumbnails + `manifest.json`) into a downloadable ZIP before permanently deleting them in bulk.
 
 == Installation ==
 
 1. Upload the `forgehub-unused-media` folder to the `/wp-content/plugins/` directory.
 2. Activate the plugin through the **Plugins** menu.
-3. Navigate to **Settings > Unused Media** and click **Scan Media Library Now**.
+3. Navigate to **Media > Unused Media** and click **Scan Media Library**.
 
 == Frequently Asked Questions ==
 
-= Does this plugin delete images automatically? =
-No. It only scans and lists candidate unused images. Nothing is ever deleted until you explicitly click Delete (or run a Pro ZIP-backed bulk cleanup).
+= Will this plugin delete my site logo or featured images? =
+No. Featured images (`_thumbnail_id`), your Site Icon, and your Custom Logo are automatically detected and excluded from unused results. You can also click **Protect** on any attachment to add it to your permanent whitelist.
 
-= Will it accidentally flag my site logo or featured images? =
-No. Featured images (`_thumbnail_id`), `site_icon`, and `custom_logo` are always excluded from unused results.
+= Does it delete files automatically without asking? =
+Never. Scanning is 100% read-only. Files are only trashed or deleted when you explicitly click **Delete** and confirm the prompt.
 
-= How does the Pro ZIP backup work? =
-Before deleting selected images in bulk, Pro packages the original attachment files into a timestamped ZIP archive inside `wp-content/uploads/wpfh-unused-media-backups/` or lets you download the ZIP directly.
+= Can I skip recently uploaded images that I have not published yet? =
+Yes. Set **Skip Recently Uploaded (Days)** in Scanner & Safety Settings (for example, `7` days) to keep recent uploads untouched.
 
-= Does it send any data to external servers? =
-Never. All database queries and file operations happen 100% locally on your WordPress server.
+= Does it send any media or site data to external servers? =
+Never. All scanning and cleanup runs 100% locally inside your installation with zero external API calls.
 
 == Screenshots ==
 
-1. ForgeHub Unused Media Finder admin dashboard showing scan controls, reclaimable space metrics, and unused image results table.
+1. ForgeHub Unused Media & Orphan Image Finder admin dashboard showing KPI cards, unused media table with previews and disk size, Protect/Delete actions, and Scanner & Safety Settings.
 
 == Changelog ==
 
 = 1.0.0 =
-* Initial stable release with local post_content and _thumbnail_id media scanning, site icon/logo protection, grace-period filtering, single-item safe delete, and Pro deep scanning (WooCommerce galleries, Elementor, Gutenberg JSON, custom meta) with ZIP backup and bulk permanent delete.
+* Initial stable release with post_content and _thumbnail_id scanning, automatic Site Icon & Custom Logo protection, one-click whitelist, safe single-item trash/delete, disk footprint calculation, and Pro Deep Scan (WooCommerce, Elementor, Gutenberg, Custom Meta) + ZIP backup & bulk permanent delete.

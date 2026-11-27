@@ -1,6 +1,6 @@
-![ForgeHub Unused Media Finder](assets/banner-1544x500.png)
+![ForgeHub Unused Media & Orphan Image Finder](assets/banner-1544x500.png)
 
-# ForgeHub Unused Media Finder
+# ForgeHub Unused Media & Orphan Image Finder
 
 ![Version](https://img.shields.io/badge/version-1.0.0-blue)
 ![License](https://img.shields.io/badge/license-GPLv2%20or%20later-green)
@@ -11,29 +11,29 @@
 ![Zero Bloat](https://img.shields.io/badge/Frontend%20JS-Zero%20Bloat-10B981)
 ![WCAG](https://img.shields.io/badge/Accessibility-WCAG%202.1%20AA-6366F1)
 
-Find unused and orphan WordPress Media Library images by comparing attachments against post content and featured images, then safely delete them to reclaim disk space.
+Find unused media library attachments by scanning `post_content` and `_thumbnail_id` featured images, inspect exact disk footprints (including generated thumbnails), and safely trash, delete, or protect orphan files—with zero frontend bloat.
 
 ## Free vs Pro
 
 | Feature | Free | Pro |
 | :--- | :---: | :---: |
-| Scan `post_content` & `_thumbnail_id` references | Yes | Yes |
-| Automatic `site_icon` & `custom_logo` protection | Yes | Yes |
-| Exclude recent uploads (grace period in days) | Yes | Yes |
-| Reclaimable disk space dashboard | Yes | Yes |
-| Safe one-by-one image deletion | Yes | Yes |
-| Deep scan WooCommerce `_product_image_gallery` | — | Yes |
-| Deep scan Elementor `_elementor_data` & Gutenberg JSON | — | Yes |
-| Deep scan custom meta keys (ACF / theme fields) | — | Yes |
-| One-click ZIP backup of selected images | — | Yes |
-| Auto-backup to ZIP + Bulk permanent delete | — | Yes |
+| Scan `post_content` & `_thumbnail_id` featured images | Yes | Yes |
+| Automatic Site Icon & Custom Logo protection | Yes | Yes |
+| Safe single-item trash / delete & one-click whitelist | Yes | Yes |
+| Disk size calculator (original + all thumbnails) | Yes | Yes |
+| Skip recently uploaded media (configurable days) | Yes | Yes |
+| WooCommerce product galleries & category thumbnails deep scan | — | Yes |
+| Elementor JSON (`_elementor_data`) & Gutenberg FSE deep scan | — | Yes |
+| Custom fields & post meta (ACF / Meta Box / Pods) deep scan | — | Yes |
+| One-click ZIP backup archive (`manifest.json` + files) | — | Yes |
+| Bulk permanent delete with automatic ZIP backup | — | Yes |
 | Priority Support | — | Yes |
 
 ## Installation
 
 1. Download the latest `forgehub-unused-media-free.zip` from [GitHub Releases](https://github.com/WpForgeHub/forgehub-unused-media/releases).
 2. In WordPress admin, go to **Plugins > Add New > Upload Plugin** and activate.
-3. Open **Settings > Unused Media** and click **Scan Media Library Now**.
+3. Open **Media > Unused Media** and click **Scan Media Library**.
 
 ## Links
 
