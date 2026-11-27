@@ -29,6 +29,14 @@ Find unused media library attachments by scanning `post_content` and `_thumbnail
 | Bulk permanent delete with automatic ZIP backup | — | Yes |
 | Priority Support | — | Yes |
 
+---
+
+## 📸 Admin Preview
+
+<p align="center">
+  <img src="assets/screenshot-1.png" alt="ForgeHub Unused Media & Orphan Image Finder WordPress Admin Settings" width="100%" />
+</p>
+
 ## Installation
 
 1. Download the latest `forgehub-unused-media-free.zip` from [GitHub Releases](https://github.com/WpForgeHub/forgehub-unused-media/releases).
@@ -39,3 +47,11 @@ Find unused media library attachments by scanning `post_content` and `_thumbnail
 
 - Product Page & Pro: https://wpforgehub.com/product/unused-media/
 - Support: support@wpforgehub.com
+
+---
+
+## 🔗 Links & Resources
+
+- **Plugin Page:** [https://wpforgehub.com/product/unused-media/](https://wpforgehub.com/product/unused-media/)
+- **Documentation & Help:** [wpforgehub.com/docs](https://wpforgehub.com/docs/)
+- **More Free WordPress Plugins:** [wpforgehub.com](https://wpforgehub.com/#products)
